@@ -1,5 +1,6 @@
 import { memo, useContext, type MouseEvent } from "react";
 import { QuickShare } from "./share/QuickShare";
+import { SocialPublishButton } from "./social/SocialPublishButton";
 import { Camera } from "../icons/SystemIcons";
 import { useStudioShellContext } from "../contexts/StudioContext";
 import { usePanelLayoutContext } from "../contexts/PanelLayoutContext";
@@ -157,6 +158,7 @@ export const StudioHeader = memo(function StudioHeader({
         <Dock.WindowMenu />
         <OpenInDesktopButton />
         <QuickShare beforeShare={beforeShare} />
+        <SocialPublishButton />
         <Tooltip
           label={
             ffmpegMissing

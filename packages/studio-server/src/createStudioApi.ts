@@ -24,6 +24,7 @@ import { registerRecoveryDraftRoutes } from "./routes/recoveryDrafts.js";
 import { registerMediaRoutes } from "./routes/media.js";
 import { registerGlobalAssetRoutes } from "./routes/globalAssets.js";
 import { registerHistoryRoutes } from "./routes/history.js";
+import { registerSocialRoutes } from "./routes/social.js";
 import { replaceWithProjectDirMissing } from "./helpers/projectDirMissing.js";
 import { isProjectRootMissing } from "./helpers/safePath.js";
 import { folderGoneOff } from "./helpers/projectDisk.js";
@@ -395,6 +396,7 @@ export function createStudioApi(adapter: StudioApiAdapter, options: StudioApiOpt
   registerRegistryRoutes(api, adapter);
   registerGlobalAssetRoutes(api);
   registerHistoryRoutes(api, adapter);
+  registerSocialRoutes(api, adapter);
 
   return api;
 }
