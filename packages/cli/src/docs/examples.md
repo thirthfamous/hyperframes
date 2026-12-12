@@ -1,6 +1,6 @@
 # Examples
 
-Examples available via `npx hyperframes init <name> --example <example>`.
+Examples available via `hyperframes init <name> --example <example>`.
 
 ## blank
 

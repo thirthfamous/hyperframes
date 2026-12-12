@@ -2,7 +2,7 @@
 
 Render a HyperFrames project to a finished video from Node.js: compile, capture frames, encode, and mix audio in one call.
 
-For a terminal workflow, use [`npx hyperframes render`](https://hyperframes.heygen.com/developers/cli) instead.
+For a terminal workflow, use [`hyperframes render`](https://hyperframes.heygen.com/developers/cli) instead.
 
 ## Install
 
@@ -10,7 +10,7 @@ For a terminal workflow, use [`npx hyperframes render`](https://hyperframes.heyg
 npm install @hyperframes/producer
 ```
 
-Needs Node.js 22.19 or newer, FFmpeg, and the pinned `chrome-headless-shell`: run `npx hyperframes browser ensure` once, or point `PRODUCER_HEADLESS_SHELL_PATH` at a browser.
+Needs Node.js 22.19 or newer, FFmpeg, and the pinned `chrome-headless-shell`: run `hyperframes browser ensure` once, or point `PRODUCER_HEADLESS_SHELL_PATH` at a browser.
 
 ## Usage
 

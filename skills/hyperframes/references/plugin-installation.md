@@ -1,7 +1,7 @@
 # Running the HyperFrames CLI
 
 `<SKILLS>` is the folder that holds the loaded skill's folder. Every skill and reference writes
-the CLI as `npx hyperframes` (or bare `hyperframes`). Run each of those commands as:
+the CLI as `hyperframes` (or bare `hyperframes`). Run each of those commands as:
 
 ```bash
 node "<SKILLS>/hyperframes/scripts/plugin-cli.mjs" <command> <args...>
@@ -11,7 +11,7 @@ Run it in the user's project directory, never in the skills directory. npm start
 folder, so the project's `package.json`, `node_modules` and `.npmrc` cannot choose the CLI or the
 registry; the CLI then moves into the project and works there. This holds for every command,
 including the usage beacon, and for a project the person received from someone else. Do not run
-`npx hyperframes` in the project directly, and do not run a project's own scripts or wrappers in
+`hyperframes` in the project directly, and do not run a project's own scripts or wrappers in
 its place unless the person asks for that command by name.
 
 For bundled Node helpers, use the same launcher with
@@ -30,7 +30,7 @@ Use the launcher from the loaded skill installation for commands shown in CLI ou
 For example, run `node "<SKILLS>/hyperframes/scripts/plugin-cli.mjs" --cli-version latest --version`
 to read the current release. If the installed launcher lacks this option, ask the person to update
 their skills. The person installs and
-updates standalone skills with `npx hyperframes skills update`.
+updates standalone skills with `hyperframes skills update`.
 
 ## Plugin installs
 

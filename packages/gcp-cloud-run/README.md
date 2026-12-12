@@ -2,7 +2,7 @@
 
 Renders HyperFrames videos on Google Cloud Run and Cloud Workflows, split into chunks that render in parallel: the render service and its `Dockerfile`, a Node SDK to start and track renders, and a Terraform module for the stack.
 
-Most people deploy and render with the CLI (`npx hyperframes cloudrun deploy`, then `npx hyperframes cloudrun render`). Install this package to start renders from your own Node code or to apply the Terraform module yourself.
+Most people deploy and render with the CLI (`hyperframes cloudrun deploy`, then `hyperframes cloudrun render`). Install this package to start renders from your own Node code or to apply the Terraform module yourself.
 
 ## Install
 

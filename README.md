@@ -93,7 +93,7 @@ Using Claude Code, Codex, Cursor, or another coding agent? Install the skills on
 ```bash
 npx skills add heygen-com/hyperframes     # pick "Core Skills" in the picker
 # or, with no picker (scripts, CI):
-npx hyperframes skills update
+hyperframes skills update
 ```
 
 Then try: _Using `/hyperframes`, create a 10-second product intro with a fade-in title, a background video, and subtle background music._
@@ -120,10 +120,10 @@ Cursor, Gemini CLI, Copilot, and updates: see the [plugin guide](https://hyperfr
 ### By hand, with the CLI
 
 ```bash
-npx hyperframes init my-video
+hyperframes init my-video
 cd my-video
-npx hyperframes preview      # live preview in the browser
-npx hyperframes render       # render to MP4
+hyperframes preview      # live preview in the browser
+hyperframes render       # render to MP4
 ```
 
 Requirements: Node.js 22.19+ and FFmpeg. Render in the cloud with `hyperframes cloud render`, or on your own [AWS Lambda](https://hyperframes.heygen.com/deploy/aws-lambda?utm_source=github&utm_medium=readme).
@@ -141,12 +141,12 @@ for Copilot, VS Code, Cursor, Gemini CLI, updates, and migration.
 
 ### Standalone skills (including OpenCode)
 
-> The picker opens with nothing pre-selected — the **Core Skills** group is all you need; `/slideshow`, `/remotion-to-hyperframes` and `/figma` install on demand. Without the picker (a script or a CI job), `npx hyperframes skills update` installs exactly the core set, whereas `skills add --all` installs all 9 published skills. The six repo-internal skills under `.claude/skills` / `.agents/skills` are excluded by default. For the full published set use `npx hyperframes skills`.
+> The picker opens with nothing pre-selected — the **Core Skills** group is all you need; `/slideshow`, `/remotion-to-hyperframes` and `/figma` install on demand. Without the picker (a script or a CI job), `hyperframes skills update` installs exactly the core set, whereas `skills add --all` installs all 9 published skills. The six repo-internal skills under `.claude/skills` / `.agents/skills` are excluded by default. For the full published set use `hyperframes skills`.
 >
-> `skills add` resolves the skills.sh registry blob, which can lag `main` by hours. `npx hyperframes skills update` installs the skills from the release tag that matches your CLI version, so they match the CLI that runs them.
+> `skills add` resolves the skills.sh registry blob, which can lag `main` by hours. `hyperframes skills update` installs the skills from the release tag that matches your CLI version, so they match the CLI that runs them.
 
 Run project-local installs from your video project's directory. From a HyperFrames
-checkout, use `npx hyperframes skills update` for a global install instead: a
+checkout, use `hyperframes skills update` for a global install instead: a
 project-local installer target can overlap the tracked `skills/` source and
 overwrite uncommitted edits. See [contributor setup](CONTRIBUTING.md#getting-started).
 
@@ -156,7 +156,7 @@ The skills teach agents the HyperFrames production loop: plan the video, write v
 
 ### Share a video for review
 
-Sign in with `npx hyperframes auth login`, then run `npx hyperframes share` to
+Sign in with `hyperframes auth login`, then run `hyperframes share` to
 choose who can open the rendered review. Use `share --update` when edits should
 become a new version and `share --manage` for web settings. CLI and Desktop use
 the same sharing system and five free projects per workspace. Existing legacy
@@ -166,7 +166,7 @@ published links remain reachable.
 
 HyperFrames ships 9 skills. Make any video by asking for it; the `/hyperframes` skill carries the contract and the references (film, captions, overlays, motion, look). Read it first.
 
-The **core set** below is what `npx hyperframes skills update` installs and what the picker lists as "Core Skills". Install one skill with `npx skills add heygen-com/hyperframes --skill <name>`, or all 9 skills with `--all`. A non-interactive or agent run of `npx skills add` without `--skill` installs all 9 skills. `npx hyperframes init` adds the core set only when it is missing and never touches a skill you already have; on-demand skills install with `npx hyperframes skills update <name>`.
+The **core set** below is what `hyperframes skills update` installs and what the picker lists as "Core Skills". Install one skill with `npx skills add heygen-com/hyperframes --skill <name>`, or all 9 skills with `--all`. A non-interactive or agent run of `npx skills add` without `--skill` installs all 9 skills. `hyperframes init` adds the core set only when it is missing and never touches a skill you already have; on-demand skills install with `hyperframes skills update <name>`.
 
 ### Core set
 
@@ -291,9 +291,9 @@ Read the full comparison in the [HyperFrames vs Remotion guide](https://hyperfra
 Install ready-to-use blocks and components:
 
 ```bash
-npx hyperframes add flash-through-white   # shader transition
-npx hyperframes add instagram-follow      # social overlay
-npx hyperframes add data-chart            # animated chart
+hyperframes add flash-through-white   # shader transition
+hyperframes add instagram-follow      # social overlay
+hyperframes add data-chart            # animated chart
 ```
 
 Browse the catalog at [hyperframes.heygen.com/catalog](https://hyperframes.heygen.com/catalog/blocks/data-chart?utm_source=github&utm_medium=readme).

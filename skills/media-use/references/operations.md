@@ -90,7 +90,7 @@ node <SKILL_DIR>/scripts/dither.mjs \
   --palette '#0f380f,#306230,#8bac0f,#9bbc0f' \
   --point-size 3
 
-npx hyperframes media-use resolve \
+hyperframes media-use resolve \
   --from source.atkinson.mp4 --type video --project .
 ```
 
@@ -124,8 +124,8 @@ engine directly.
 node <SKILL_DIR>/scripts/transcribe.mjs --input talk.mp4 --out talk.transcribe.json
 
 # the hyperframes CLI runs Parakeet on macOS, Linux and Windows once it is installed:
-npx hyperframes models install parakeet                 # once, ~640 MB, ask the user first
-npx hyperframes transcribe talk.mp4 --engine parakeet   # or --engine auto (default)
+hyperframes models install parakeet                 # once, ~640 MB, ask the user first
+hyperframes transcribe talk.mp4 --engine parakeet   # or --engine auto (default)
 ```
 
 VERIFIED on 24GB: accurate, ~3s (cached) for 8s audio. Parakeet covers 25
@@ -225,7 +225,7 @@ use `hyperframes media-use generate --type image` (`references/heygen.md` has
 the models, aspect ratios and prices):
 
 ```bash
-npx hyperframes media-use generate --type image --prompt "soft gradient tech background, no text" --aspect 16:9 --out assets/bg.png
+hyperframes media-use generate --type image --prompt "soft gradient tech background, no text" --aspect 16:9 --out assets/bg.png
 ```
 
 `resolve --type image` is search first: it retrieves from the HeyGen asset
@@ -271,8 +271,8 @@ HeyGen video is made with `hyperframes media-use generate`:
 - **A mouth redone to a voice:** `--type lipsync --video <shot> --audio <voice>`.
 
 ```bash
-npx hyperframes media-use generate --type avatar --photo assets/person.png --script "Your narration here." --voice English --out assets/host.mp4 --plan
-npx hyperframes media-use generate --type video --prompt "slow push in on a desk at dawn" --seconds 6 --out assets/s01.mp4
+hyperframes media-use generate --type avatar --photo assets/person.png --script "Your narration here." --voice English --out assets/host.mp4 --plan
+hyperframes media-use generate --type video --prompt "slow push in on a desk at dawn" --seconds 6 --out assets/s01.mp4
 ```
 
 `references/heygen.md` has every option, the presenter and voice questions to

@@ -10,14 +10,14 @@ It is for editing tools that change compositions. It ships the capability only: 
 npm install @hyperframes/inspector
 ```
 
-It needs Chrome and never downloads one. It finds the Chrome the HyperFrames CLI downloads; to use another, set `HF_INSPECT_CHROME` to its executable, for example `export HF_INSPECT_CHROME="$(npx hyperframes browser path)"`.
+It needs Chrome and never downloads one. It finds the Chrome the HyperFrames CLI downloads; to use another, set `HF_INSPECT_CHROME` to its executable, for example `export HF_INSPECT_CHROME="$(hyperframes browser path)"`.
 
 ## Usage
 
 Start the service for one project. It listens on `127.0.0.1` (a random port unless you pass one) and prints its URL.
 
 ```bash
-npx hyperframes-inspector ./my-video 4600
+hyperframes-inspector ./my-video 4600
 # {"url":"http://127.0.0.1:4600","project":"/abs/path/my-video"}
 ```
 

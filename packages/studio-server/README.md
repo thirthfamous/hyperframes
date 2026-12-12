@@ -2,7 +2,7 @@
 
 The HTTP API behind HyperFrames Studio: it lists and serves projects, previews compositions, writes edits back to source files, makes thumbnails and starts renders.
 
-Most people do not need it: `npx hyperframes preview` runs this server and Studio together. Install it only when your own server must host the Studio API.
+Most people do not need it: `hyperframes preview` runs this server and Studio together. Install it only when your own server must host the Studio API.
 
 ## Install
 

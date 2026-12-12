@@ -23,9 +23,9 @@ Composition id: `cuboid-carousel`. Duration 6.666666666666667 s at 30 fps, 1920Ã
 
 ## Install
 
-For install and render commands, expand `npx hyperframes` to `node "<SKILLS>/hyperframes/scripts/plugin-cli.mjs"` in the project directory. Use the absolute path to your installed HyperFrames skills for `<SKILLS>`. If the launcher is missing, ask for the skill before proceeding.
+For install and render commands, expand `hyperframes` to `node "<SKILLS>/hyperframes/scripts/plugin-cli.mjs"` in the project directory. Use the absolute path to your installed HyperFrames skills for `<SKILLS>`. If the launcher is missing, ask for the skill before proceeding.
 
-Install with `npx hyperframes add cuboid-carousel`; by default the files above land under `compositions/cuboid-carousel/`. Then mount the block from the host `index.html`:
+Install with `hyperframes add cuboid-carousel`; by default the files above land under `compositions/cuboid-carousel/`. Then mount the block from the host `index.html`:
 
 ```html
 <div
@@ -42,7 +42,7 @@ Install with `npx hyperframes add cuboid-carousel`; by default the files above l
 Render with custom values by targeting the composition file directly:
 
 ```sh
-npx hyperframes render 'compositions/cuboid-carousel/cuboid-carousel.html' --variables '{"cardsJson":"","heroCard":4}'
+hyperframes render 'compositions/cuboid-carousel/cuboid-carousel.html' --variables '{"cardsJson":"","heroCard":4}'
 ```
 
 ## Variables

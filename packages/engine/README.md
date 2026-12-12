@@ -10,7 +10,7 @@ Most integrations should use the [CLI](https://hyperframes.heygen.com/developers
 npm install @hyperframes/engine
 ```
 
-Needs Node.js 22.19 or newer, FFmpeg, and the pinned `chrome-headless-shell`: run `npx hyperframes browser ensure` once, or point `PRODUCER_HEADLESS_SHELL_PATH` at a browser.
+Needs Node.js 22.19 or newer, FFmpeg, and the pinned `chrome-headless-shell`: run `hyperframes browser ensure` once, or point `PRODUCER_HEADLESS_SHELL_PATH` at a browser.
 
 ## Usage
 

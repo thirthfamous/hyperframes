@@ -124,8 +124,8 @@ hyperframes render -o preview.mp4
 hyperframes snapshot --at "1.0,3.0,5.0,7.0"
 
 # From the preview project, sign in and choose who can open the video review
-npx hyperframes auth login
-npx hyperframes share
+hyperframes auth login
+hyperframes share
 ```
 
 **Catalog preview image** — For the default PNG preview, save your snapshot at `docs/images/catalog/{kind}/{name}.png` in the repository checkout (`{kind}` is `blocks` or `components`). After upload, the catalog serves it from `https://static.heygen.ai/hyperframes-oss/docs/images/catalog/{kind}/{name}.png`. If `registry-item.json` declares `preview`, the card uses its `poster` URL; a `preview` without `poster` has no image fallback.

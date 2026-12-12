@@ -5,11 +5,11 @@ Read this reference when the person asks about installing or updating skills, wh
 For a plugin installation, follow [plugin execution rules](plugin-installation.md); the plugin manager owns updates and every skill is bundled. The commands below apply only to standalone skills.
 
 - **Core set:** `/hyperframes`, `/hyperframes-cli`, `/hyperframes-registry`, `/media-use`, `/reverse-any-video` and `/style-sampling`.
-- **On demand:** `/figma`, `/slideshow` and `/remotion-to-hyperframes`, which the person installs with `npx hyperframes skills update <name>`.
+- **On demand:** `/figma`, `/slideshow` and `/remotion-to-hyperframes`, which the person installs with `hyperframes skills update <name>`.
 
 ## What `init` does
 
-Without `--skip-skills`, `npx hyperframes init` installs the core set when it is missing and leaves every skill that is already installed as it is: it never refreshes, replaces or removes one. Installing the core set is the person's step, so pass `--skip-skills` whenever you run `init`. When a core skill is missing, tell the person to run `npx hyperframes skills update`, which also updates the skills already installed. Offline or rate-limited checks degrade gracefully and do not fail project scaffolding.
+Without `--skip-skills`, `hyperframes init` installs the core set when it is missing and leaves every skill that is already installed as it is: it never refreshes, replaces or removes one. Installing the core set is the person's step, so pass `--skip-skills` whenever you run `init`. When a core skill is missing, tell the person to run `hyperframes skills update`, which also updates the skills already installed. Offline or rate-limited checks degrade gracefully and do not fail project scaffolding.
 
 `--skip-skills` makes `init` leave skills alone. `HYPERFRAMES_SKIP_SKILLS=1` does the same for CI and tests.
 
@@ -22,16 +22,16 @@ After `render`, `lint` and `validate`, the CLI prints `N HyperFrames skills out 
 ## Diagnose, and what the person can run
 
 ```bash
-npx hyperframes skills check
-npx hyperframes skills check --json
+hyperframes skills check
+hyperframes skills check --json
 ```
 
 The person's install and update commands, to name when you relay a stale result:
 
 ```bash
-npx hyperframes skills update           # the person runs this
-npx hyperframes skills update <name>    # the person runs this
-npx hyperframes skills                  # the person runs this
+hyperframes skills update           # the person runs this
+hyperframes skills update <name>    # the person runs this
+hyperframes skills                  # the person runs this
 ```
 
 - `skills check` exits non-zero when an installed skill is stale or the core set is incomplete. Skills available on demand but not installed are not failures.

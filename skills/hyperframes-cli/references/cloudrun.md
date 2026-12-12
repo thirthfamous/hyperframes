@@ -11,11 +11,11 @@ Use `hyperframes cloudrun` only when the user explicitly wants self-managed Goog
 ## Lifecycle
 
 ```bash
-npx hyperframes cloudrun deploy --project <gcp-project> --region us-central1
-npx hyperframes cloudrun sites create ./project
-npx hyperframes cloudrun render ./project --width 1920 --height 1080 --wait
-npx hyperframes cloudrun progress <execution-name>
-npx hyperframes cloudrun destroy --project <gcp-project>
+hyperframes cloudrun deploy --project <gcp-project> --region us-central1
+hyperframes cloudrun sites create ./project
+hyperframes cloudrun render ./project --width 1920 --height 1080 --wait
+hyperframes cloudrun progress <execution-name>
+hyperframes cloudrun destroy --project <gcp-project>
 ```
 
 Ask the person before `destroy` and run it only after they say yes: it deletes their deployed Cloud Run stack.
@@ -29,7 +29,7 @@ Common render flags are `--fps 24|25|30|60`, `--quality draft|standard|high`, `-
 For a variable-driven single render:
 
 ```bash
-npx hyperframes cloudrun render ./template \
+hyperframes cloudrun render ./template \
   --width 1920 --height 1080 \
   --variables-file ./alice.json \
   --strict-variables \
@@ -41,7 +41,7 @@ Use exactly one of `--variables` and `--variables-file`. Read [Variables](../../
 ## JSONL batches
 
 ```bash
-npx hyperframes cloudrun render-batch ./template \
+hyperframes cloudrun render-batch ./template \
   --batch ./users.jsonl \
   --width 1920 --height 1080 \
   --max-concurrent 10 \

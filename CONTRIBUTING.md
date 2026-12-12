@@ -10,7 +10,7 @@ Thanks for your interest in contributing to Hyperframes! This guide will help yo
 4. Create a branch: `git checkout -b my-feature`
 
 The published skill source lives in `skills/`. To install skills while working in
-this checkout, use `npx hyperframes skills update`, which installs globally. Run
+this checkout, use `hyperframes skills update`, which installs globally. Run
 project-local `npx skills add ...` from a separate video project: its destination
 can overlap `skills/` and overwrite uncommitted changes. The repo-native skills in
 `.claude/skills/` and `.agents/skills/` are already included in the checkout.
@@ -145,7 +145,7 @@ before merge, listed at the end.
 
 1. Create `registry/<blocks|components>/<name>/registry-item.json` following the [schema](packages/core/schemas/registry-item.json)
 2. For components: include a `demo.html`
-3. Run `npx hyperframes lint` and `npx hyperframes validate` on your HTML
+3. Run `hyperframes lint` and `hyperframes validate` on your HTML
 4. Test the install flow: `hyperframes init /tmp/test-project`, then `hyperframes add <name> --dir /tmp/test-project`
 5. Generate and validate the catalog: `bun run check:catalog-drift`
 

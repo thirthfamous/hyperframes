@@ -2,7 +2,7 @@
 
 The React components and hooks behind the HyperFrames browser editor: preview, timeline, source editor and property panel.
 
-To edit a project in the browser you do not need this package: run `npx hyperframes preview`. Install it only to extend Studio or to build an editor from its parts.
+To edit a project in the browser you do not need this package: run `hyperframes preview`. Install it only to extend Studio or to build an editor from its parts.
 
 ## Install
 

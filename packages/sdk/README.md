@@ -2,7 +2,7 @@
 
 Headless editing engine for HyperFrames compositions: open composition HTML, find and change elements, undo and redo, and save the result, from Node or the browser, with no UI framework.
 
-To preview or edit by hand, use Studio (`npx hyperframes preview`); to render a video, use the CLI. Install the SDK to edit compositions from your own code or editor.
+To preview or edit by hand, use Studio (`hyperframes preview`); to render a video, use the CLI. Install the SDK to edit compositions from your own code or editor.
 
 ## Install
 

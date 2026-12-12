@@ -32,37 +32,37 @@ MP4.
 >
 > **Standalone skill missing or stale?** Installing and updating skills is the person's step:
 > tell them which skill is missing or stale, and do not run the install yourself. For the user:
-> `npx hyperframes skills update <name>` installs/refreshes that skill, and bare
-> `npx hyperframes skills update` refreshes the core set plus everything already installed —
+> `hyperframes skills update <name>` installs/refreshes that skill, and bare
+> `hyperframes skills update` refreshes the core set plus everything already installed —
 > neither pulls the full set. Newly installed skills load in a new agent session.
 
 ## Commands
 
 ```bash
 npm run dev          # human-operated foreground preview (blocks until stopped)
-npx hyperframes preview --background  # agent-safe persistent Studio preview
-npx hyperframes preview --status      # verify the persistent preview is listening
-npx hyperframes preview --stop        # stop it when review is finished
-npx hyperframes memory --json         # what the person asked agents to remember, on every project
-npx hyperframes check        # lint + runtime + layout + motion + contrast (one command)
-npx hyperframes snapshot --at 1,3,5  # PNG frames at those seconds, to look at before rendering
+hyperframes preview --background  # agent-safe persistent Studio preview
+hyperframes preview --status      # verify the persistent preview is listening
+hyperframes preview --stop        # stop it when review is finished
+hyperframes memory --json         # what the person asked agents to remember, on every project
+hyperframes check        # lint + runtime + layout + motion + contrast (one command)
+hyperframes snapshot --at 1,3,5  # PNG frames at those seconds, to look at before rendering
 npm run render       # render to MP4
 npm run share        # share a rendered video for review and get a link
-npx hyperframes lint --verbose  # include info-level findings
-npx hyperframes lint --json     # machine-readable output for CI
-npx hyperframes docs <topic> # reference docs in terminal
+hyperframes lint --verbose  # include info-level findings
+hyperframes lint --json     # machine-readable output for CI
+hyperframes docs <topic> # reference docs in terminal
 ```
 
-> **Agents must use `npx hyperframes preview --background` for Studio handoff.** It opens
+> **Agents must use `hyperframes preview --background` for Studio handoff.** It opens
 > Studio the first time for this folder; after that, give the person the link. Do not rely
 > on a shell/tool `run_in_background` wrapper around `npm run dev`: that foreground process
 > remains owned by the invoking session and can disappear while the browser stays open,
 > leaving refreshes at `ERR_CONNECTION_TIMED_OUT`. Verify with `preview --status`. The desktop
-> app can't edit the project while this preview runs, so `npx hyperframes open` stops it first.
+> app can't edit the project while this preview runs, so `hyperframes open` stops it first.
 > If you hand the project to the app another way, run `preview --stop` before you do. Otherwise keep it
 > alive through review, and stop it explicitly with `preview --stop` afterward.
 
-> **Back from the desktop app.** Once this project was opened in the HyperFrames desktop app, run `npx hyperframes catch-up` before your next change here: it lists what the person asked Framey in the app and which files changed since.
+> **Back from the desktop app.** Once this project was opened in the HyperFrames desktop app, run `hyperframes catch-up` before your next change here: it lists what the person asked Framey in the app and which files changed since.
 
 > **Pinned CLI version.** These scripts pin an exact `hyperframes@X.Y.Z` so this project re-renders identically over time. Weeks later that pin lags fixes shipped since. With standalone skills, run the installed launcher with `--cli-version latest upgrade --project . --check` to see the delta. Repeat without `--check` to rewrite the pins. Plugin workflows keep their bundled CLI.
 
@@ -71,7 +71,7 @@ npx hyperframes docs <topic> # reference docs in terminal
 **For quick reference**, use the local CLI docs command (no network required):
 
 ```bash
-npx hyperframes docs <topic>
+hyperframes docs <topic>
 ```
 
 Topics: `data-attributes`, `gsap`, `compositions`, `rendering`, `examples`, `troubleshooting`
@@ -94,12 +94,12 @@ https://hyperframes.heygen.com/llms.txt
 After creating or editing any `.html` composition, **always** run the full check before considering the task complete:
 
 ```bash
-npx hyperframes check
+hyperframes check
 ```
 
 Fix all errors before presenting the result. Warnings should be reviewed before rendering.
 
-Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--range START,END`, `--composition <id>`) at the moments you edited, and read the frames before you reply. A passing check does not show how it looks.
+Then look at what you changed: `hyperframes snapshot --at <seconds>` (or `--range START,END`, `--composition <id>`) at the moments you edited, and read the frames before you reply. A passing check does not show how it looks.
 
 ## Key Rules
 

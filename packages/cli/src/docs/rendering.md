@@ -1,6 +1,6 @@
 # Rendering
 
-Render compositions to MP4 (or another `--format`) with `npx hyperframes render`.
+Render compositions to MP4 (or another `--format`) with `hyperframes render`.
 
 ## Local Mode (default)
 
@@ -38,5 +38,5 @@ Requires: Docker installed and running.
 - Use `--gpu` when a local render also benefits from hardware FFmpeg encoding
 - Use `--video-frame-format png` when source videos contain saturated UI colors that should avoid JPEG extraction
 - Use `--chroma-subsampling 444` for text- and UI-heavy MP4 masters; keep the default for files you publish directly
-- Use `npx hyperframes benchmark` to find optimal settings
+- Use `hyperframes benchmark` to find optimal settings
 - 4 workers is usually the sweet spot for most compositions

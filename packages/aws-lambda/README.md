@@ -2,7 +2,7 @@
 
 Renders HyperFrames videos on AWS Lambda and Step Functions, split into chunks that render in parallel: the Lambda handler, a Node SDK to start and track renders, and a CDK construct for the stack.
 
-Most people deploy and render with the CLI (`npx hyperframes lambda deploy`, then `npx hyperframes lambda render`). Install this package to start renders from your own Node code or to add the render stack to a CDK app.
+Most people deploy and render with the CLI (`hyperframes lambda deploy`, then `hyperframes lambda render`). Install this package to start renders from your own Node code or to add the render stack to a CDK app.
 
 ## Install
 
