@@ -1,11 +1,16 @@
+import { EventEmitter } from "node:events";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { ChildProcess } from "node:child_process";
+import { PassThrough } from "node:stream";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { runSocialCli } from "./cli.js";
 import { uploadToFacebookReels } from "./facebook.js";
+import { generateTitleAndDescription } from "./metadata.js";
 import { publishVideo, retryPublish } from "./publish.js";
 import { SocialStore } from "./store.js";
+import { extractFrameThumbnail, type FfmpegSpawn } from "./thumbnail.js";
 import type { FetchLike } from "./types.js";
 import { formatYouTubeTitle, uploadToYouTube } from "./youtube.js";
 
@@ -237,6 +242,127 @@ describe("social publishing", () => {
       expect(store.listAccounts()).toHaveLength(0);
 
       logSpy.mockRestore();
+    });
+  });
+
+  describe("auto-thumbnail (10th frame) and auto-meta", () => {
+    it("extracts 10th frame via ffmpeg and falls back to frame 0 if missing", async () => {
+      const { dir, videoPath } = makeTempStore();
+      const recordedArgs: string[][] = [];
+
+      const mockFfmpeg: FfmpegSpawn = (_cmd, args) => {
+        recordedArgs.push([...args]);
+        const child = new EventEmitter() as ChildProcess & EventEmitter;
+        Object.assign(child, { stdout: new PassThrough(), stderr: new PassThrough() });
+        queueMicrotask(() => {
+          if (recordedArgs.length === 2) {
+            writeFileSync(join(dir, "clip.thumb.jpg"), Buffer.from("fake-jpg"));
+          }
+          child.emit("close", 0);
+        });
+        return child;
+      };
+
+      const thumb = await extractFrameThumbnail(videoPath, { spawnFn: mockFfmpeg });
+      expect(thumb).toBe(join(dir, "clip.thumb.jpg"));
+      expect(recordedArgs[0]).toContain("select=eq(n\\,9)");
+      expect(recordedArgs).toHaveLength(2);
+    });
+
+    it("generates title and description from transcript fallback or Gemini", async () => {
+      const { dir, videoPath } = makeTempStore();
+      writeFileSync(
+        join(dir, "transcript.json"),
+        JSON.stringify({ text: "Welcome to our podcast episode about AI video workflows." }),
+      );
+
+      const fallback = await generateTitleAndDescription({ videoPath });
+      expect(fallback.title).toBe("clip");
+      expect(fallback.description).toContain("Welcome to our podcast");
+
+      const geminiFetch: FetchLike = async () =>
+        new Response(
+          JSON.stringify({
+            candidates: [
+              {
+                content: {
+                  parts: [
+                    {
+                      text: JSON.stringify({
+                        title: "AI Video Workflows Explained",
+                        description: "Learn how AI speeds up video editing.",
+                        tags: ["ai", "video"],
+                      }),
+                    },
+                  ],
+                },
+              },
+            ],
+          }),
+          { status: 200 },
+        );
+
+      const aiMeta = await generateTitleAndDescription({
+        videoPath,
+        geminiApiKey: "gem-key",
+        fetchFn: geminiFetch,
+      });
+      expect(aiMeta.title).toBe("AI Video Workflows Explained");
+      expect(aiMeta.tags).toEqual(["ai", "video"]);
+    });
+
+    it("auto-generates metadata and uploads 10th-frame thumbnail to YouTube", async () => {
+      const { dir, videoPath, store } = makeTempStore();
+      store.saveConfig({ googleClientId: "cid", googleClientSecret: "csec" });
+      store.upsertAccount({
+        platform: "youtube",
+        name: "YT",
+        handle: "@yt",
+        youtubeRefreshToken: "rt",
+        isDefault: true,
+      });
+
+      const thumbFile = join(dir, "clip.thumb.jpg");
+      const mockFfmpeg: FfmpegSpawn = () => {
+        const child = new EventEmitter() as ChildProcess & EventEmitter;
+        Object.assign(child, { stdout: new PassThrough(), stderr: new PassThrough() });
+        queueMicrotask(() => {
+          writeFileSync(thumbFile, Buffer.from("fake-jpg"));
+          child.emit("close", 0);
+        });
+        return child;
+      };
+
+      const calledUrls: string[] = [];
+      const mockFetch: FetchLike = async (input) => {
+        const url = String(input);
+        calledUrls.push(url);
+        if (url.includes("oauth2.googleapis.com/token")) {
+          return new Response(JSON.stringify({ access_token: "acc" }), { status: 200 });
+        }
+        if (url.includes("uploadType=resumable")) {
+          return new Response(null, { status: 200, headers: { location: "https://up.test/1" } });
+        }
+        if (url === "https://up.test/1") {
+          return new Response(JSON.stringify({ id: "yt-123" }), { status: 200 });
+        }
+        return new Response(JSON.stringify({ items: [] }), { status: 200 });
+      };
+
+      const record = await publishVideo(
+        {
+          filePath: videoPath,
+          platform: "youtube",
+          autoMeta: true,
+          autoThumbnail: true,
+          scheduledAt: "2026-12-20T10:00:00Z",
+        },
+        { store, fetchFn: mockFetch, spawnFn: mockFfmpeg },
+      );
+
+      expect(record.status).toBe("published");
+      expect(record.thumbnailPath).toBe(thumbFile);
+      expect(calledUrls.some((u) => u.includes("thumbnails/set?videoId=yt-123"))).toBe(true);
     });
   });
 });

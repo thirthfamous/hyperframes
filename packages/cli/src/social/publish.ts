@@ -1,13 +1,16 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { uploadToFacebookReels } from "./facebook.js";
+import { generateTitleAndDescription } from "./metadata.js";
 import { SocialStore } from "./store.js";
+import { extractFrameThumbnail, type FfmpegSpawn } from "./thumbnail.js";
 import type { FetchLike, PublishRecord, SocialAccount, UploadRequest } from "./types.js";
 import { uploadToYouTube } from "./youtube.js";
 
 export interface PublishDeps {
   store?: SocialStore;
   fetchFn?: FetchLike;
+  spawnFn?: FfmpegSpawn;
   clientId?: string;
   clientSecret?: string;
 }
@@ -54,6 +57,7 @@ async function executeRecordUpload(
             privacyStatus: record.privacyStatus,
             scheduledAt: record.scheduledAt,
             shortsTag,
+            thumbnailPath: record.thumbnailPath,
             clientId,
             clientSecret,
             fetchFn: deps.fetchFn,
@@ -93,20 +97,40 @@ export async function publishVideo(
   const store = deps.store ?? new SocialStore();
   const account = store.resolveAccount(request.platform, request.accountId);
   const scheduledAt = validateScheduleIso(request.scheduledAt);
-  const description = buildDescriptionWithHashtags(
-    request.description ?? "",
-    account.defaultHashtags,
-  );
+  const config = store.getConfig();
+
+  const needsAutoMeta = request.autoMeta || !request.title?.trim();
+  const generated = needsAutoMeta
+    ? await generateTitleAndDescription({
+        videoPath: filePath,
+        geminiApiKey: config.geminiApiKey,
+        fetchFn: deps.fetchFn,
+      })
+    : null;
+
+  const title = request.title?.trim() || generated?.title || "Video Clip";
+  const rawDescription = request.description?.trim() || generated?.description || "";
+  const description = buildDescriptionWithHashtags(rawDescription, account.defaultHashtags);
+  const tags = request.tags?.length ? request.tags : (generated?.tags ?? []);
+
+  let thumbnailPath = request.thumbnailPath ? resolve(request.thumbnailPath) : undefined;
+  if (!thumbnailPath && request.autoThumbnail) {
+    thumbnailPath = await extractFrameThumbnail(filePath, {
+      frameIndex: 9,
+      spawnFn: deps.spawnFn,
+    });
+  }
 
   const record = store.createRecord({
     platform: request.platform,
     accountId: account.id,
     filePath,
-    title: request.title.trim(),
+    title,
     description,
-    tags: request.tags ?? [],
+    tags,
     privacyStatus: request.privacyStatus ?? "public",
     scheduledAt,
+    thumbnailPath,
     status: "pending",
   });
 

@@ -49,12 +49,15 @@ async function handleUpload(args: string[], store: SocialStore): Promise<number>
       schedule: { type: "string", short: "s" },
       account: { type: "string", short: "a" },
       "no-shorts-tag": { type: "boolean", default: false },
+      "auto-meta": { type: "boolean", default: false },
+      "auto-thumbnail": { type: "boolean", default: false },
+      thumbnail: { type: "string" },
     },
   });
 
   const filePath = positionals[0];
-  if (!filePath || !values.title) {
-    console.error("upload requires <file.mp4> and --title");
+  if (!filePath) {
+    console.error("upload requires <file.mp4>");
     return 1;
   }
 
@@ -76,6 +79,9 @@ async function handleUpload(args: string[], store: SocialStore): Promise<number>
         privacyStatus: values.privacy as PrivacyStatus,
         scheduledAt: values.schedule,
         shortsTag: !values["no-shorts-tag"],
+        autoMeta: values["auto-meta"],
+        autoThumbnail: values["auto-thumbnail"],
+        thumbnailPath: values.thumbnail,
       },
       { store },
     );
@@ -190,6 +196,7 @@ function handleConfig(args: string[], store: SocialStore): number {
           configPath: store.configPath,
           hasGoogleClientId: Boolean(cfg.googleClientId),
           hasGoogleClientSecret: Boolean(cfg.googleClientSecret),
+          hasGeminiApiKey: Boolean(cfg.geminiApiKey),
         },
         null,
         2,
@@ -205,10 +212,17 @@ function handleConfig(args: string[], store: SocialStore): number {
       options: {
         "google-client-id": { type: "string" },
         "google-client-secret": { type: "string" },
+        "gemini-api-key": { type: "string" },
       },
     });
-    if (!values["google-client-id"] && !values["google-client-secret"]) {
-      console.error("config set requires --google-client-id and/or --google-client-secret");
+    if (
+      !values["google-client-id"] &&
+      !values["google-client-secret"] &&
+      !values["gemini-api-key"]
+    ) {
+      console.error(
+        "config set requires --google-client-id, --google-client-secret, and/or --gemini-api-key",
+      );
       return 1;
     }
     store.saveConfig({
@@ -216,6 +230,7 @@ function handleConfig(args: string[], store: SocialStore): number {
       ...(values["google-client-secret"]
         ? { googleClientSecret: values["google-client-secret"] }
         : {}),
+      ...(values["gemini-api-key"] ? { geminiApiKey: values["gemini-api-key"] } : {}),
     });
     console.log(`Saved credentials to ${store.configPath}`);
     return 0;

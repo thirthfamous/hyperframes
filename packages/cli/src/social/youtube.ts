@@ -14,6 +14,7 @@ export interface YouTubeUploadParams {
   privacyStatus: PrivacyStatus;
   scheduledAt?: string;
   shortsTag?: boolean;
+  thumbnailPath?: string;
   clientId?: string;
   clientSecret?: string;
   fetchFn?: FetchLike;
@@ -135,5 +136,33 @@ export async function uploadToYouTube(params: YouTubeUploadParams): Promise<Plat
     throw new Error("YouTube upload completed without returning a video ID.");
   }
 
+  if (params.thumbnailPath) {
+    await uploadYouTubeThumbnail(uploaded.id, params.thumbnailPath, accessToken, fetchFn);
+  }
+
   return { remoteVideoId: uploaded.id };
+}
+
+async function uploadYouTubeThumbnail(
+  videoId: string,
+  thumbnailPath: string,
+  accessToken: string,
+  fetchFn: FetchLike,
+): Promise<void> {
+  const thumbBytes = readFileSync(thumbnailPath);
+  const res = await fetchFn(
+    `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "image/jpeg",
+      },
+      body: thumbBytes,
+    },
+  );
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`YouTube thumbnail upload failed (${res.status}): ${text}`);
+  }
 }

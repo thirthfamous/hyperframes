@@ -34,6 +34,7 @@ export interface PublishRecord {
   privacyStatus: PrivacyStatus;
   /** ISO 8601 timestamp or undefined for immediate publish */
   scheduledAt?: string;
+  thumbnailPath?: string;
   status: PublishStatus;
   remoteVideoId?: string;
   errorMessage?: string;
@@ -46,7 +47,7 @@ export interface UploadRequest {
   filePath: string;
   platform: SocialPlatform;
   accountId?: string;
-  title: string;
+  title?: string;
   description?: string;
   tags?: string[];
   privacyStatus?: PrivacyStatus;
@@ -54,6 +55,12 @@ export interface UploadRequest {
   scheduledAt?: string;
   /** Append #Shorts to YouTube title if missing (default true) */
   shortsTag?: boolean;
+  /** Auto-generate title/description/tags when omitted or requested */
+  autoMeta?: boolean;
+  /** Explicit thumbnail image path */
+  thumbnailPath?: string;
+  /** Auto-extract 10th frame as thumbnail via ffmpeg */
+  autoThumbnail?: boolean;
 }
 
 export interface PlatformUploadResult {
@@ -63,6 +70,7 @@ export interface PlatformUploadResult {
 export interface SocialConfig {
   googleClientId?: string;
   googleClientSecret?: string;
+  geminiApiKey?: string;
 }
 
 export type FetchLike = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;

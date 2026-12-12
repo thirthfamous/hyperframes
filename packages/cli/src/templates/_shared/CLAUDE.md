@@ -116,3 +116,20 @@ Then look at what you changed: `hyperframes snapshot --at <seconds>` (or `--rang
 4. A video with sound keeps it on the `<video>` (`data-has-audio="true"`, no `muted`). Use a separate `<audio>` for music, voiceover, replacement audio, J/L cuts, or audio detached in Studio. Silent footage and b-roll: `muted`.
 5. Sub-compositions use `data-composition-src="compositions/file.html"` to reference other HTML files
 6. Only deterministic logic — no `Date.now()`, no `Math.random()`, no network fetches
+
+## Local Workspace Tools (Upload, Download, Stock B-Roll)
+
+- **Upload & Schedule to YouTube Shorts / Facebook Reels** (after `hyperframes render`):
+  ```bash
+  ~/.bun/bin/bun /mnt/hdd2/hyperframes-workspace/hyperframes/packages/cli/src/social/cli.ts upload <rendered.mp4> \
+    --platform youtube,facebook --auto-meta --auto-thumbnail --schedule "2026-12-20T10:00:00+07:00"
+  ```
+
+  - `--auto-meta`: auto-generates title, description, and tags from `transcript.json` / `meta.json` / Gemini.
+  - `--auto-thumbnail`: extracts the 10th frame as `.thumb.jpg` and uploads it to YouTube.
+  - History & retries: `... cli.ts history` and `... cli.ts retry <recordId>` (data in `/mnt/hdd2/hyperframes-workspace/.social/`).
+- **Download Source Videos (`yt-dlp`)**:
+  ```bash
+  ~/.bun/bin/bun /mnt/hdd2/hyperframes-workspace/hyperframes/packages/cli/src/ytdlp/cli.ts "<url>" -o assets/
+  ```
+- **Local Stock B-Roll**: Check `/mnt/hdd2/hyperframes-workspace/stock-index.json` (105 clips in `/mnt/hdd2/hyperframes-workspace/stock_videos/`) and copy/symlink into `assets/` before generating or downloading new B-roll.
